@@ -1,0 +1,10 @@
+# Original QHY8 ("QHY-8 S"): load v2QHY8.HEX instead of the stock QHY8.HEX.
+#
+# The stock QHY8.HEX makes the camera come back as 16c0:2972, which the QHY SDK does not recognise and
+# which 85-qhyccd.rules treats as a camera that still needs firmware. With v2QHY8.HEX the camera comes
+# back as 1618:6001, the ID the SDK expects.
+#
+# RUN= (not RUN+=) replaces the fxload command that 85-qhyccd.rules set for the same device, so the
+# stock firmware file can stay in place and package updates do not undo this.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1618", ATTR{idProduct}=="6000", RUN="/sbin/fxload -t fx2 -I /lib/firmware/qhy/v2QHY8.HEX -D $env{DEVNAME}"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="16c0", ATTR{idProduct}=="2972", RUN="/sbin/fxload -t fx2 -I /lib/firmware/qhy/v2QHY8.HEX -D $env{DEVNAME}"
