@@ -175,5 +175,17 @@ camera has finished the old one.
 ## Files
 
 - `qhy_ccd*.cpp/.h`, `qhy_cooling_power.h`: driver source (LGPL 2.1+, from `indi-3rdparty/indi-qhy`)
-- `v2QHY8.HEX`: camera firmware (from JCASTRO, INDI forum)
+- `v2QHY8.HEX`: camera firmware, not covered by the LGPL; see [Licence](#licence)
 - `86-qhy8s.rules`: loads that firmware instead of the stock `QHY8.HEX`
+
+## Licence
+
+The driver is licensed under the GNU Lesser General Public License, version 2.1 or later; see [LICENSE](LICENSE).
+It is a modified version (December 2026) of the QHY driver from INDI, which is copyright Jasem Mutlaq,
+Zhirong Li, Peter Polakovic and others. Most files in `cmake_modules` have their own
+licence, given at the top of the file.
+
+**Firmware:** `v2QHY8.HEX` is not part of the driver code and is not covered by the LGPL. It was shared by JCASTRO
+on the INDI forum, without a licence that we know of. The rights are presumed to belong to the camera maker,
+QHYCCD. It is included only so that original QHY8 cameras keep working. If you hold the rights and want it removed,
+please open an issue.
